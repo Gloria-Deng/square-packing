@@ -140,3 +140,10 @@ class Packing:
         self.poses = np.asarray(poses, dtype=np.float64)
         self.n = len(self.poses)
         self.side = side_float(self.poses)
+
+
+def evaluate_single_puzzle(records: list[dict], puzzle_n: int | None = None) -> tuple[str, float]:
+    """Check record dicts [{x, y, angle}] with strict SAT safety gap and return ('ok', side)."""
+    poses = np.array([[float(r["x"]), float(r["y"]), float(r["angle"])] for r in records], dtype=np.float64)
+    ok, _ = check_margin(poses, min_gap=1e-12)
+    return ("ok" if ok else "overlap"), side_float(poses)
